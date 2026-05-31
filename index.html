@@ -1,0 +1,636 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Batanes</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --primary:#7AAFB3;
+    --accent:#E2B04D;
+    --dark:#2C3E50;
+    --light:#F5F5F5;
+    --white:#FFFFFF;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Montserrat',sans-serif;
+    background:#f8f8f8;
+    color:var(--dark);
+    line-height:1.7;
+}
+
+/* HERO SECTION */
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)),
+    url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e');
+    background-size:cover;
+    background-position:center;
+    position:relative;
+}
+
+nav{
+    position:absolute;
+    top:0;
+    width:100%;
+    padding:30px 0;
+    z-index:100;
+}
+
+nav ul{
+    display:flex;
+    justify-content:center;
+    list-style:none;
+    gap:60px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:var(--accent);
+}
+
+.hero-content{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    color:white;
+    width:90%;
+}
+
+.hero-content p{
+    letter-spacing:2px;
+    margin-bottom:15px;
+    font-size:18px;
+}
+
+.hero-content h1{
+    font-family:'Playfair Display',serif;
+    font-size:5rem;
+    margin-bottom:20px;
+}
+
+.hero-content h3{
+    font-weight:300;
+    font-size:1.2rem;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:30px;
+    padding:14px 35px;
+    background:var(--primary);
+    color:white;
+    text-decoration:none;
+    border-radius:30px;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:var(--accent);
+}
+
+/* INTRO CARD */
+
+.intro-card{
+    width:85%;
+    margin:-120px auto 80px;
+    background:white;
+    padding:80px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.12);
+    position:relative;
+    z-index:10;
+}
+
+.intro-card h2{
+    font-size:3rem;
+    color:var(--dark);
+    margin-bottom:20px;
+}
+
+.line{
+    width:60px;
+    height:4px;
+    background:var(--accent);
+    margin:25px auto;
+}
+
+.intro-card p{
+    max-width:900px;
+    margin:auto;
+    font-size:1.05rem;
+}
+
+/* SPLIT SECTIONS */
+
+.split{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+}
+
+.text-box{
+    background:var(--primary);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:60px;
+}
+
+.text-box h2{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+.image-box img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* FOOD */
+
+.food-section{
+    padding:100px 10%;
+    background:white;
+}
+
+.section-title{
+    text-align:center;
+    font-size:3rem;
+    margin-bottom:60px;
+}
+
+.food-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card h3{
+    color:var(--primary);
+    margin-bottom:15px;
+}
+
+/* ATTRACTIONS */
+
+.attractions{
+    background:#eef5f5;
+    padding:100px 10%;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+.place{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+}
+
+.place img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.place-content{
+    padding:25px;
+}
+
+.place h3{
+    color:var(--primary);
+    margin-bottom:10px;
+}
+
+/* ABOUT */
+
+.about{
+    background:white;
+    padding:100px 10%;
+    text-align:center;
+}
+
+.about h2{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#1f2d3a;
+    color:white;
+    text-align:center;
+    padding:40px;
+}
+
+footer p{
+    opacity:.8;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    nav ul{
+        gap:20px;
+        flex-wrap:wrap;
+    }
+
+    .hero-content h1{
+        font-size:3rem;
+    }
+
+    .intro-card{
+        width:92%;
+        padding:40px;
+    }
+
+    .split{
+        grid-template-columns:1fr;
+    }
+
+    .text-box{
+        padding:40px;
+    }
+
+    .text-box h2{
+        font-size:2rem;
+    }
+
+    .contact{
+    background:#eef5f5;
+    padding:100px 10%;
+    text-align:center;
+}
+
+.contact h2{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+.contact-container{
+    margin-top:50px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.contact-card{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.contact-card:hover{
+    transform:translateY(-8px);
+}
+
+.contact-card h3{
+    color:var(--primary);
+    margin-bottom:15px;
+}
+
+.contact-card p{
+    color:#555;
+}
+
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<nav>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#food">Food</a></li>
+<li><a href="#north">North Batan</a></li>
+<li><a href="#south">South Batan</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<div class="hero-content">
+<p>THE NORTHERNMOST PARADISE OF THE PHILIPPINES</p>
+<h1>Welcome to Batanes</h1>
+<h3>Rolling Hills • Majestic Cliffs • Rich Ivatan Culture</h3>
+<a href="#about" class="btn">Discover Batanes</a>
+</div>
+
+</section>
+
+<!-- INTRO -->
+
+<section class="intro-card" id="about">
+
+<h2>Discover Batanes</h2>
+
+<div class="line"></div>
+
+<p>
+Batanes is the northernmost and smallest province of the Philippines,
+renowned for its dramatic rolling hills, breathtaking coastlines,
+historic lighthouses, and unique Ivatan culture. Composed of ten islands,
+with only Batan, Sabtang, and Itbayat inhabited, Batanes offers visitors
+a peaceful escape where nature and tradition remain beautifully preserved.
+</p>
+
+</section>
+
+<!-- NATURE -->
+
+<section class="split">
+
+<div class="text-box">
+<div>
+<h2>Nature & Sightseeing</h2>
+<p>
+Explore the iconic Basco Lighthouse, stroll along Valugan Boulder Beach,
+watch the sunset at Rakuh A Payaman (Marlboro Hills), and capture stunning
+photos at the famous Nakabuang Arch.
+</p>
+</div>
+</div>
+
+<div class="image-box">
+<img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb">
+</div>
+
+</section>
+
+<!-- FOOD -->
+
+<section class="food-section" id="food">
+
+<h2 class="section-title">What To Eat in Batanes</h2>
+
+<div class="food-grid">
+
+<div class="card">
+<h3>Luñis</h3>
+<p>
+The Ivatan version of pork adobo. Pork is cooked until its fat renders,
+then preserved with salt inside jars for long-lasting flavor.
+</p>
+</div>
+
+<div class="card">
+<h3>Dibang</h3>
+<p>
+A famous Batanes delicacy made from flying fish. Crispy, flavorful,
+and best enjoyed with local vinegar.
+</p>
+</div>
+
+<div class="card">
+<h3>Uvud</h3>
+<p>
+A traditional Ivatan dish made from banana heart mixed with minced meat
+and flying fish, shaped into delicious savory balls.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- NORTH BATAN -->
+
+<section class="attractions" id="north">
+
+<h2 class="section-title">North Batan Attractions</h2>
+
+<div class="grid">
+
+<div class="place">
+<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">
+<div class="place-content">
+<h3>Basco Lighthouse</h3>
+<p>
+Located on Naidi Hills, offering spectacular panoramic views of Basco town,
+the West Philippine Sea, and Mt. Iraya.
+</p>
+</div>
+</div>
+
+<div class="place">
+<img src="https://images.unsplash.com/photo-1519046904884-53103b34b206">
+<div class="place-content">
+<h3>Valugan Boulder Beach</h3>
+<p>
+A dramatic coastline covered with smooth volcanic boulders shaped by
+centuries of ocean waves.
+</p>
+</div>
+</div>
+
+<div class="place">
+<img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5ce">
+<div class="place-content">
+<h3>Dipnaysupuan Japanese Tunnel</h3>
+<p>
+A historic underground network built during World War II by Japanese
+soldiers stationed in Batanes.
+</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- SOUTH BATAN -->
+
+<section class="food-section" id="south">
+
+<h2 class="section-title">South Batan Attractions</h2>
+
+<div class="grid">
+
+<div class="place">
+<img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21">
+<div class="place-content">
+<h3>Tayid Lighthouse</h3>
+<p>
+A distinctive hexagonal lighthouse overlooking the rugged eastern coast
+of Mahatao.
+</p>
+</div>
+</div>
+
+<div class="place">
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e">
+<div class="place-content">
+<h3>Chawa View Deck</h3>
+<p>
+A stunning viewpoint featuring cliffs, sea caves, and breathtaking ocean
+landscapes.
+</p>
+</div>
+</div>
+
+<div class="place">
+<img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e">
+<div class="place-content">
+<h3>House of Dakay</h3>
+<p>
+Built in 1889, it is considered the oldest surviving traditional Ivatan
+stone house in Batanes.
+</p>
+</div>
+</div>
+
+<div class="place">
+<img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470">
+<div class="place-content">
+<h3>Homoron Blue Lagoon</h3>
+<p>
+A serene natural swimming pool surrounded by green hills and fascinating
+rock formations.
+</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about">
+
+<section class="contact">
+
+<h2>Contact & Inquiries</h2>
+
+<div class="line"></div>
+
+<p>
+Have questions about traveling to Batanes?
+Feel free to contact us for inquiries, travel assistance,
+and destination information.
+</p>
+
+<div class="contact-container">
+
+<div class="contact-card">
+<h3>📧 Email</h3>
+<p>explorebatanes@gmail.com</p>
+</div>
+
+<div class="contact-card">
+<h3>📞 Phone</h3>
+<p>+63 912 345 6789</p>
+</div>
+
+<div class="contact-card">
+<h3>📍 Address</h3>
+<p>Basco, Batanes, Philippines</p>
+</div>
+
+<div class="contact-card">
+<h3>🌐 Social Media</h3>
+<p>Facebook: Explore Batanes</p>
+<p>Instagram: @explorebatanes</p>
+</div>
+
+</div>
+
+</section>
+
+
+
+Also update your navigation menu:
+
+<li><a href="#contact">Contact</a></li>
+
+And change the section tag to:
+
+<section class="contact" id="contact">
+
+The finished contact area will look professional with:
+
+Email inquiries
+Phone number
+Address
+Social media information
+Matching cards and hover animations
+Consistent tourism website styling with the rest of the Batanes design
+
+You can also add a working inquiry form (Name, Email, Message, Submit button) if your teacher requires a complete contact page.
+
+<h2>Why Visit Batanes?</h2>
+
+<div class="line"></div>
+
+<p>
+Batanes is more than a destination—it is an experience of untouched beauty,
+rich heritage, and genuine hospitality. From rolling hills and dramatic
+coastlines to traditional Ivatan homes and unique local cuisine, every
+corner of Batanes offers memories that last a lifetime.
+</p>
+
+</section>
+
+<footer>
+<h3>Explore Batanes</h3>
+<p>The Northern Paradise of the Philippines</p>
+<br>
+<p>© 2026 Batanes Travel Guide</p>
+</footer>
+
+</body>
+</html>
+```
